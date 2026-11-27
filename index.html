@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESKWELAHAN – SHS Work Immersion Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== LOGIN / SIGN-UP ========== -->
+<div id="auth">
+  <section class="hero">
+    <div class="hero-top">
+      <div class="seal"><span>E</span><img src="assets/logo.png" alt="" onerror="this.remove()"></div>
+      <div class="vline"></div>
+      <div><h1>ESKWELAHAN</h1><p class="tag">Your Work Immersion, Organized.</p></div>
+    </div>
+    <p class="slogan">Plan. Monitor. Achieve.</p>
+    <ul class="features">
+      <li><i data-ic="briefcase"></i><span>Track<br>Your Immersion</span></li>
+      <li><i data-ic="chart"></i><span>Monitor<br>Your Progress</span></li>
+      <li><i data-ic="award"></i><span>Build a<br>Brighter Future</span></li>
+    </ul>
+  </section>
+
+  <section class="auth-side">
+    <div class="auth-card">
+
+      <form id="loginForm" novalidate>
+        <div class="role-tabs" data-for="login">
+          <button type="button" class="active" data-role="student"><i data-ic="cap"></i>Student</button>
+          <button type="button" data-role="teacher"><i data-ic="users"></i>Teacher</button>
+          <button type="button" data-role="admin"><i data-ic="shield"></i>Admin</button>
+        </div>
+        <h2 class="form-title">Login to Your Account</h2>
+        <p class="sub">Select your school, then enter your School ID and password.</p>
+        <div class="field"><i data-ic="school"></i><select id="lSchool" aria-label="Your school"></select></div>
+        <div class="field"><i data-ic="user"></i><input id="lId" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="School ID Number" aria-label="School ID Number" autocomplete="username"></div>
+        <p class="link-line" style="text-align:right;margin:-4px 0 8px"><a href="#" id="idMode">Use Gmail instead</a></p>
+        <div class="field"><i data-ic="lock"></i><input id="lPw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password"><button type="button" class="eye" data-toggle="lPw" aria-label="Show or hide password"><i data-ic="eye"></i></button></div>
+        <div class="between">
+          <label class="check"><input id="remember" type="checkbox"> Remember me</label>
+          <a href="#" id="forgot">Forgot Password?</a>
+        </div>
+        <p class="error" id="loginError"></p>
+        <button class="btn" type="submit">Login</button>
+        <div class="or"><span>or</span></div>
+        <button class="btn outline" type="button" id="toSignup">Create an Account (Sign Up)</button>
+        <p class="link-line">Need help? Contact our team <b>@JuniorsTech</b></p>
+      </form>
+
+      <form id="signupForm" novalidate hidden>
+        <h2 class="form-title">Create Your Account</h2>
+        <p class="sub">Fill in the details below to get started.</p>
+        <div class="role-tabs" data-for="signup">
+          <button type="button" class="active" data-role="student"><i data-ic="cap"></i>Student</button>
+          <button type="button" data-role="teacher"><i data-ic="users"></i>Teacher</button>
+        </div>
+        <div class="field"><i data-ic="school"></i><select id="sSchool" aria-label="Your school"></select></div>
+        <div id="strandBox" class="field"><i data-ic="cap"></i><select id="sStrand" aria-label="SHS Strand"></select></div>
+        <div id="codeBox" class="field" hidden><i data-ic="shield"></i><input id="sCode" type="text" placeholder="Teacher Access Code (demo: TEACHER2026)" aria-label="Teacher Access Code"></div>
+        <div class="field"><i data-ic="user"></i><input id="sFirst" type="text" placeholder="First Name *" aria-label="First Name"></div>
+        <div class="field"><i data-ic="user"></i><input id="sMiddle" type="text" placeholder="Middle Name (Optional)" aria-label="Middle Name"></div>
+        <div class="field"><i data-ic="user"></i><input id="sSurname" type="text" placeholder="Surname *" aria-label="Surname"></div>
+        <div class="field"><i data-ic="id"></i><input id="sId" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="School ID Number * (numbers only, 7+ digits)" aria-label="School ID Number"></div>
+        <div class="field"><i data-ic="mail"></i><input id="sGmail" type="email" placeholder="Gmail Address * (name@gmail.com)" aria-label="Gmail Address"></div>
+        <div class="field"><i data-ic="lock"></i><input id="sPw" type="password" placeholder="Preferred Password *" aria-label="Preferred Password"><button type="button" class="eye" data-toggle="sPw" aria-label="Show or hide password"><i data-ic="eye"></i></button></div>
+        <div class="field"><i data-ic="lock"></i><input id="sPw2" type="password" placeholder="Confirm Password *" aria-label="Confirm Password"></div>
+        <p class="error" id="signupError"></p>
+        <button class="btn" type="submit">Register Account</button>
+        <p class="link-line">Already have an account? <a href="#" id="toLogin">Login here</a></p>
+      </form>
+
+      <p class="note">This is a demo version. Accounts and records are kept only in this browser, so please do not enter real passwords. <a href="#" id="resetDemo">Clear saved data</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ========== MAIN APP ========== -->
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="brand"><div class="seal sm"><span>E</span><img src="assets/logo.png" alt="" onerror="this.remove()"></div>ESKWELAHAN</div>
+    <nav id="nav"></nav>
+    <button id="logoutBtn" type="button"><i data-ic="logout"></i><span>Logout</span></button>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button id="menuBtn" class="ghost" type="button" aria-label="Menu"><i data-ic="menu"></i></button>
+      <h2 id="pageTitle"></h2>
+      <div class="bellwrap"><button id="bellBtn" class="bell" type="button" aria-label="Notifications"><i data-ic="bell"></i><span id="bellCount" hidden></span></button><div id="notePanel" hidden></div></div>
+      <span id="userInfo"></span>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
